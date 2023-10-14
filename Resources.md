@@ -12,3 +12,12 @@ Image Catalog:
 NEOSSat mission and info: 
 
 [https://www.asc-csa.gc.ca/eng/funding-programs/funding-opportunities/ao/2023-neossat-science-guest-observation-program-cycle-6.asp](https://can01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.asc-csa.gc.ca%2Feng%2Ffunding-programs%2Ffunding-opportunities%2Fao%2F2023-neossat-science-guest-observation-program-cycle-6.asp&data=05%7C01%7Camelie.barsoum%40mail.mcgill.ca%7Cf56296cb018c4f7392a908dbc080825e%7Ccd31967152e74a68afa9fcf8f89f09ea%7C0%7C0%7C638315430388273905%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=NIe2kCluHYXUZdNS9gmGjVHTeHuSM4R3njpcMy2E%2BBk%3D&reserved=0)
+
+Astm_sm: http://astro.if.ufrgs.br/clea/Ast_sm.pdf 
+* This is a lab that basically steps through the steps you would have to take in order to determine the position and velocity of an object.
+
+PixelHeroes/UI_comet_NEA_finder (github.com): https://github.com/PixelHeroes/UI_comet_NEA_finder 
+* An open source project presented at NASA/CSA Space Apps Challenge 2019 that got the overall winner prize of CSA in Canada.
+
+NEOSSAT image processing software: https://github.com/jasonfrowe/neossat/tree/master 
+* to help with data reduction and photometric extraction two worksheets are provided: "Cleaning NEOSSat Photometry" and "Photometry Extraction Template"
