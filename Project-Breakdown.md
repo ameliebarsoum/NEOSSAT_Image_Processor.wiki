@@ -57,23 +57,27 @@ plt.imsave('output.png', data, cmap='gray')
 ```
 
 ## 2. Image Analysis:
+* Object Detection
+* Motion Detection
+* Cosmic Ray Hits Detection
+* Anomaly Verification
 
-### Object Detection: 
+### 2.1 Object Detection:
 Use traditional image processing combining image differencing with blob detection, subject to change (exploratory, many different techniques can be employed like template matching)
 * Difference Computation: Use `cv2.absdiff` to compute the absolute difference between the reference and the new image.
 * Thresholding: Use `cv2.threshold` to apply thresholding and get a binary image highlighting the changes.
 * Blob Detection: Use `cv2.findContours` to detect blobs (connected components) in the binary image. This will give you the coordinates of detected objects.
 
-### Motion Detection: 
+### 2.2 Motion Detection: 
 Check consecutive frames to determine the motion of objects. Objects moving at a faster rate may be closer to debris or satellites, while slower-moving objects may be asteroids or comets.
 * Comparing consecutive frames among the processed images in the object detection step can allow us to detect motion. We can track the detected blobs across frames using OpenCV's `cv2.calcOpticalFlowPyrLK` or using feature matching methods.
 
 
-### Cosmic Ray Hits Detection: 
+### 2.3 Cosmic Ray Hits Detection: 
 Cosmic rays may appear as sharp streaks or bright points in images. Implement a filter or pattern recognition to identify these.
 * Use a combination of morphological operations (cv2.erode, cv2.dilate) and edge detection (cv2.Canny) to accentuate and detect these features.
 
-### Anomaly Verification: 
+### 2.4 Anomaly Verification: 
 For detected objects, compare them against a library of known objects. Objects not fitting any known profile are marked as potential anomalies.
 * Using our reference library of known objects, use OpenCV's template matching `cv2.matchTemplate` to see if a detected object matches any object from the library.
 * If the object's profile doesn't match any known template or falls below a certain similarity threshold, mark it as an anomaly.
