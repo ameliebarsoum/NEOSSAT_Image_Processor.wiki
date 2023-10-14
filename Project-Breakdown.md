@@ -4,7 +4,19 @@
 * Calibration: If necessary, subtract the dark frames and divide by flat frames to calibrate the images.
 * Reference Image Creation: Build "normal" dataset of space images. This serves as our baseline to detect anomalies.
 
-### 1.1 Reading FITS Files: 
+### 1.1 Data Collection: 
+Download Solutions:
+
+* Web Scraping: Write a Python script to automate regularly fetching the FITS files. Use web scraping techniques to automatically download the FITS files, Python offers several libraries for web scraping. The most commonly used one is BeautifulSoup, often in combination with requests.
+
+* Metadata Collection: FITS files often contain headers with valuable metadata (like date, observation coordinates, equipment details). Ensure we extract and store this information for each image.
+
+Storage Solutions:
+
+* Local Storage: If the volume of data is manageable, dedicated servers with RAID configurations can offer both speed and redundancy.
+* Cloud Storage: Cloud platforms like Amazon S3 or Google Cloud Storage can be used for scalable storage. They support the storage of FITS files and their metadata.
+
+### 1.2 Reading FITS Files: 
 Can use the astropy.io.fits library in Python to read and manipulate FITS files. Provides core functionality for FITS file manipulation, coordinate transformations, time and date handling, and more.
 ```
 from astropy.io import fits
@@ -16,26 +28,27 @@ hdulist = fits.open('filename.fits')
 data = hdulist[0].data
 header = hdulist[0].header
 ```
-### 1.2 Image Calibration: 
-Calibration is essential for scientific analysis to remove instrumental noise and artifacts.
-
-`calibrated_image = (science_image - bias - dark) / normalized_flat`
-
-* Bias Subtraction: Bias frames capture the electronic noise of the camera. They're usually short-exposure images taken with the shutter closed.
-* Dark Subtraction: Dark frames capture the thermal noise in the camera. Subtracting a dark frame from your image will remove this noise. Dark frames are taken with the shutter closed but with the same exposure time as your light images.
-* Flat Fielding: Flat frames account for variations in pixel-to-pixel sensitivity and uneven field illumination. Divide your science image by a normalized flat frame to correct for this.
 
 ### 1.3 Data Cleaning:
+* Validity Check: Use the astropy.io.fits module to open the FITS files. If a file doesn't open correctly, it might be corrupted.
+* Data Completeness: Examine the headers of the FITS files to ensure that essential metadata is present. Flag or log any inconsistencies.
+* Image Quality Filters: Check for images that might be unsuitable due to reasons like overexposure or underexposure. Histogram analysis of pixel values can help in this filtering.
 * Outliers and Cosmic Rays: Use a median filter or specialized algorithms/tools like the L.A.Cosmic algorithm to remove cosmic rays.
 * Handling Bad Pixels: Some pixels in CCD detectors might be defective. Create a bad pixel map and replace those pixels using interpolation or a median filter.
 
-### 1.4 Metadata Handling: 
+### 1.4 Image Calibration: 
+* Dark Frame Subtraction: Dark frames are FITS images taken with the camera shutter closed. Obtain an average dark frame for the observation session or time period. Use astropy.io.fits to subtract this master dark frame from each observational FITS image to correct for electronic noise.
+* Flat Field Division: Flat frames, again in FITS format, capture uneven field illumination or sensor imperfections. Create a normalized master flat frame by averaging multiple individual flat frames. Use astropy.io.fits to divide each dark-subtracted observational image by this master flat frame.
+
+### 1.5 Reference Image Creation:
+* Baseline Image Selection: Determine criteria for what makes an image "normal." This could be based on typical star configurations, absence of known anomalies, etc. Use visualization tools (DS9) to manually select and curate a set of reference images.
+* Reference Database: Store these baseline images in a structured manner, either on disk or in cloud storage. Keep accompanying metadata accessible for future comparisons.
+* Periodic Updates: As more FITS images are acquired and the universe's dynamic nature can introduce new "normal" scenarios, it's vital to periodically update this reference dataset.
+
+### 1.6 Metadata Handling: 
 FITS headers contain valuable metadata (e.g., exposure time, date, telescope coordinates). Extract this information and store it alongside processed images or in a database for future use.
 
-### 1.5 Image Stacking (if needed): 
-If we have multiple exposures of the same field, it can be beneficial to stack them. This will improve the signal-to-noise ratio. Tools like AstroAlign can be used to align multiple images before stacking.
-
-### 1.6 Convert to a Common Format (if needed): 
+### 1.7 Convert to a Common Format (if needed): 
 If we intend to use deep learning tools or other image processing libraries, you might find it easier to convert FITS data to a common format like PNG or JPEG. However, be cautious: this can result in a loss of precision.
 ```
 import matplotlib.pyplot as plt
