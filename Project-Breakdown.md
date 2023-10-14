@@ -48,8 +48,8 @@ header = hdulist[0].header
 ### 1.6 Metadata Handling: 
 FITS headers contain valuable metadata (e.g., exposure time, date, telescope coordinates). Extract this information and store it alongside processed images or in a database for future use.
 
-### 1.7 Convert to a Common Format (if needed): 
-If we intend to use deep learning tools or other image processing libraries, you might find it easier to convert FITS data to a common format like PNG or JPEG. However, be cautious: this can result in a loss of precision.
+### 1.7 Convert to a Common Format: 
+If we intend to use computer vision tools or other image processing libraries like OpenCV, we might find it easier to convert FITS data to a common format like PNG or JPEG. However, this can result in a loss of precision.
 ```
 import matplotlib.pyplot as plt
 
@@ -57,10 +57,22 @@ plt.imsave('output.png', data, cmap='gray')
 ```
 
 ## 2. Image Analysis:
-* Object Detection: Use traditional image processing (like blob detection) or deep learning methods (like Convolutional Neural Networks) to detect objects in images. A pre-trained model such as YOLO or Faster R-CNN can be fine-tuned on space images.
-* Motion Detection: Check consecutive frames to determine motion of objects. Objects moving at a faster rate may be closer debris or satellites, while slower moving objects may be asteroids or comets.
-* Cosmic Ray Hits Detection: Cosmic rays may appear as sharp streaks or bright points in images. Implement a filter or pattern recognition to identify these.
-* Anomaly Verification: For detected objects, compare them against a library of known objects. Objects not fitting any known profile are marked as potential anomalies.
+
+### Object Detection: Use traditional image processing combining image differencing with blob detection, subject to change (exploratory, many different techniques can be employed like template matching)
+* Difference Computation: Use `cv2.absdiff` to compute the absolute difference between the reference and the new image.
+* Thresholding: Use `cv2.threshold` to apply thresholding and get a binary image highlighting the changes.
+* Blob Detection: Use `cv2.findContours` to detect blobs (connected components) in the binary image. This will give you the coordinates of detected objects.
+
+### Motion Detection: Check consecutive frames to determine the motion of objects. Objects moving at a faster rate may be closer to debris or satellites, while slower-moving objects may be asteroids or comets.
+* Comparing consecutive frames among the processed images in the object detection step can allow us to detect motion. We can track the detected blobs across frames using OpenCV's `cv2.calcOpticalFlowPyrLK` or using feature matching methods.
+
+
+### Cosmic Ray Hits Detection: Cosmic rays may appear as sharp streaks or bright points in images. Implement a filter or pattern recognition to identify these.
+* Use a combination of morphological operations (cv2.erode, cv2.dilate) and edge detection (cv2.Canny) to accentuate and detect these features.
+
+### Anomaly Verification: For detected objects, compare them against a library of known objects. Objects not fitting any known profile are marked as potential anomalies.
+* Using our reference library of known objects, use OpenCV's template matching `cv2.matchTemplate` to see if a detected object matches any object from the library.
+* If the object's profile doesn't match any known template or falls below a certain similarity threshold, mark it as an anomaly.
 
 ## 3. Astrometry and Photometry:
 Use tools like Astrometry.net or Source Extractor to extract astrometric and photometric data.
