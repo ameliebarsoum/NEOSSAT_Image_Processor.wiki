@@ -57,10 +57,11 @@ plt.imsave('output.png', data, cmap='gray')
 ```
 
 ## 2. Image Analysis:
-* Object Detection
-* Motion Detection
-* Cosmic Ray Hits Detection
-* Anomaly Verification
+In the realm of image analysis, various techniques exist. The proposed method below represents one approach, but as we progress, adjustments based on data insights may be necessary:
+* Object Detection: Identifying and locating objects within our images
+* Motion Detection: Observing changes between frames to detect movement
+* Cosmic Ray Hits Detection: Pinpointing sharp streaks or bright spots indicative of cosmic rays
+* Anomaly Verification: Cross-referencing detected objects against a known library to identify any outliers or unexpected findings
 
 ### 2.1 Object Detection:
 Use traditional image processing combining image differencing with blob detection, subject to change (exploratory, many different techniques can be employed like template matching)
