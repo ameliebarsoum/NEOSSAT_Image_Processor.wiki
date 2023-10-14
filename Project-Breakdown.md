@@ -31,7 +31,7 @@ Calibration is essential for scientific analysis to remove instrumental noise an
 ### 1.4 Metadata Handling: 
 FITS headers contain valuable metadata (e.g., exposure time, date, telescope coordinates). Extract this information and store it alongside processed images or in a database for future use.
 
-### 1.5 Image Stacking (if applicable): 
+### 1.5 Image Stacking (if needed): 
 If we have multiple exposures of the same field, it can be beneficial to stack them. This will improve the signal-to-noise ratio. Tools like AstroAlign can be used to align multiple images before stacking.
 
 ### 1.6 Convert to a Common Format (if needed): 
