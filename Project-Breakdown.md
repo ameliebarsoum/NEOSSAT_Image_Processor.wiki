@@ -4,7 +4,7 @@
 * Calibration: If necessary, subtract the dark frames and divide by flat frames to calibrate the images.
 
 ### 1.1 Reading FITS Files: 
-You can use the astropy.io.fits library in Python to read and manipulate FITS files. Provides core functionality for FITS file manipulation, coordinate transformations, time and date handling, and more.
+Can use the astropy.io.fits library in Python to read and manipulate FITS files. Provides core functionality for FITS file manipulation, coordinate transformations, time and date handling, and more.
 ```
 from astropy.io import fits
 
@@ -32,10 +32,10 @@ Calibration is essential for scientific analysis to remove instrumental noise an
 FITS headers contain valuable metadata (e.g., exposure time, date, telescope coordinates). Extract this information and store it alongside processed images or in a database for future use.
 
 ### 1.5 Image Stacking (if applicable): 
-If you have multiple exposures of the same field, it can be beneficial to stack them. This will improve the signal-to-noise ratio. Tools like AstroAlign can be used to align multiple images before stacking.
+If we have multiple exposures of the same field, it can be beneficial to stack them. This will improve the signal-to-noise ratio. Tools like AstroAlign can be used to align multiple images before stacking.
 
 ### 1.6 Convert to a Common Format (if needed): 
-If you intend to use deep learning tools or other image processing libraries, you might find it easier to convert FITS data to a common format like PNG or JPEG. However, be cautious: this can result in a loss of precision.
+If we intend to use deep learning tools or other image processing libraries, you might find it easier to convert FITS data to a common format like PNG or JPEG. However, be cautious: this can result in a loss of precision.
 ```
 import matplotlib.pyplot as plt
 
