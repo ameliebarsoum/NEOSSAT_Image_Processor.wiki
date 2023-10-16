@@ -1,5 +1,5 @@
 ## 1. Pre-processing:
-* Data Collection: Establish a mechanism to download or access images from NEOSSat. Depending on data size, you may need substantial storage.
+* Data Collection: Establish a mechanism to download or access images from NEOSSat. Depending on data size, we may need substantial storage.
 * Data Cleaning: Handle corrupted or incomplete images.
 * Calibration: If necessary, subtract the dark frames and divide by flat frames to calibrate the images.
 * Reference Image Creation: Build "normal" dataset of space images. This serves as our baseline to detect anomalies.
@@ -67,7 +67,7 @@ In the realm of image analysis, various techniques exist. The proposed method be
 Use traditional image processing combining image differencing with blob detection, subject to change (exploratory, many different techniques can be employed like template matching)
 * Difference Computation: Use `cv2.absdiff` to compute the absolute difference between the reference and the new image.
 * Thresholding: Use `cv2.threshold` to apply thresholding and get a binary image highlighting the changes.
-* Blob Detection: Use `cv2.findContours` to detect blobs (connected components) in the binary image. This will give you the coordinates of detected objects.
+* Blob Detection: Use `cv2.findContours` to detect blobs (connected components) in the binary image. This will give the coordinates of detected objects.
 
 ### 2.2 Motion Detection: 
 Check consecutive frames to determine the motion of objects. Objects moving at a faster rate may be closer to debris or satellites, while slower-moving objects may be asteroids or comets.
