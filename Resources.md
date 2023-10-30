@@ -17,6 +17,8 @@ PixelHeroes/UI_comet_NEA_finder (github.com): https://github.com/PixelHeroes/UI_
 NEOSSAT image processing software: https://github.com/jasonfrowe/neossat/tree/master 
 * to help with data reduction and photometric extraction two worksheets are provided: "Cleaning NEOSSat Photometry" and "Photometry Extraction Template"
 
+NEOSSAAT Data extraction tutorial: https://github.com/asc-csa/NEOSSAT_Tutorial#extracting-neossat-data---a-tutorial--le-fran%C3%A7ais-pr%C3%A9c%C3%A8de
+
 NEOSSAT filterable image catalog:
 https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/search/?collection=NEOSSAT&noexec=true
 
